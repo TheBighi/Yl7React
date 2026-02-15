@@ -1,29 +1,25 @@
 import Header from './Header.jsx'
-import { useState } from 'react';
+import { useContext } from 'react';
+import { ThemeContext, ThemeProvider } from './ThemeContext.jsx';
 
-const Page = () => {
-    const[mode, setMode] = useState('dark')
-
-    const changeModeHandler = () => {
-        if (mode == "dark"){
-            setMode("light")
-        }
-        else {
-            setMode("dark")
-        }
-    }
+const PageContent = () => {
+    const { mode } = useContext(ThemeContext);
 
     return (
         <div id='app' className={mode}>
-            <Header changeMode={changeModeHandler}/>
+            <Header />
             <article>
                 <h2>React Course</h2>
-                <p>
-                    A course that teaches you React.
-                </p>
+                <p>A course that teaches you React.</p>
             </article>
         </div>
-    )
-}
+    );
+};
+
+const Page = () => (
+    <ThemeProvider>
+        <PageContent/>
+    </ThemeProvider>
+);
 
 export default Page;
